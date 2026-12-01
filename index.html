@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en" data-theme="blue-orange">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Practise an interview answer, review your delivery, and compare your second take.">
+  <title>TakeTwo — Interview practice</title>
+
+  <link rel="icon" href="taketwo-mark.png?v=navy-slate" type="image/png">
+  <link rel="stylesheet" href="style.css?v=orbit">
+
+ <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="shell top">
+    <a class="brand" href="./">
+      <img class="brand-mark" src="taketwo-mark.png?v=navy-slate" width="32" height="32" alt="">
+      <span class="wordmark">Take<span>Two</span></span>
+    </a>
+    <nav class="home-nav" aria-label="Homepage">
+      <a href="./#guide-title">How it works</a>
+      <a href="?page=practice">Practice room</a>
+      <a href="?page=questions">Questions</a>
+      <a href="?page=faq">FAQ</a>
+      <a href="?page=fonts">Font designs</a>
+    </nav>
+  </header>
+
+  <div class="shell theme-bar">
+    <label for="site-theme">Colour theme</label>
+    <select id="site-theme">
+      <option value="blue-orange">Cobalt &amp; Orange</option>
+      <option value="slate">Slate &amp; Coral</option>
+      <option value="ink">Ink &amp; Porcelain</option>
+      <option value="cobalt">Ice &amp; Cobalt</option>
+      <option value="sage">Sage &amp; Linen</option>
+      <option value="plum">Plum &amp; Pearl</option>
+    </select>
+  </div>
+
+  <main class="shell">
+    <div id="home-view" data-page="home">
+      <section class="hero" aria-labelledby="home-title">
+        <div class="intro desk-hero">
+          <h1 id="home-title">Find your words.<br><em>Take it again.</em></h1>
+          <p>Record an answer, pick one thing to improve, and see what changes on your second take.</p>
+
+          <div class="hero-actions">
+            <button class="primary" id="practice">
+              Start practice <span aria-hidden="true">↗</span>
+            </button>
+            <button class="secondary" id="sample">Explore sample comparison</button>
+            <button class="secondary" id="open-camera-check" type="button">Camera Check</button>
+          </div>
+        </div>
+
+        <div class="studio-art orbit-deck" id="take-deck" aria-label="TakeTwo feature carousel">
+          <div class="take-stack" id="take-stack" aria-hidden="true">
+            <div class="orbit-card" data-position="center"><strong>Record</strong><span>▶</span></div>
+            <div class="orbit-card" data-position="right"><strong>Review</strong><span>≋</span></div>
+            <div class="orbit-card" data-position="left"><strong>Retry</strong><span>↻</span></div>
+          </div>
+          <div class="orbit-controls">
+            <button id="previous-take" class="secondary" type="button" aria-label="Previous feature">←</button>
+            <span id="orbit-caption" aria-live="polite">Record</span>
+            <button id="swap-takes" class="secondary" type="button" aria-label="Next feature">→</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="home-sections" aria-label="Explore TakeTwo">
+        <a class="destination-card" href="?page=sample">
+          <strong>Sample interview</strong>
+          <span>Hear how a second answer gets more specific.</span>
+          <span class="destination-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="destination-card" href="?page=practice">
+          <strong>Practice room</strong>
+          <span>Pick a prompt and record your answer.</span>
+          <span class="destination-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="destination-card" href="?page=questions">
+          <strong>Question bank</strong>
+          <span>Browse 15 prompts and their follow-ups.</span>
+          <span class="destination-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="destination-card" href="?page=faq">
+          <strong>FAQ</strong>
+          <span>Find answers about recordings and scores.</span>
+          <span class="destination-arrow" aria-hidden="true">↗</span>
+        </a>
+      </section>
+
+      <section class="practice-guide" aria-labelledby="guide-title">
+        <h2 id="guide-title">How it works</h2>
+        <ol>
+          <li><strong>Record</strong><span>Answer an interview question.</span></li>
+          <li><strong>Review</strong><span>Replay your answer and pick one thing to improve.</span></li>
+          <li><strong>Try again</strong><span>Compare both takes and see what changed.</span></li>
+        </ol>
+      </section>
+
+      <section class="home-section practice-skills" aria-labelledby="skills-title">
+        <h2 id="skills-title">What you can practise</h2>
+        <div class="skills-grid">
+          <article>
+            <h3>Tell your story</h3>
+            <p>Try a project question and explain the problem, what you personally did, and what you learned.</p>
+          </article>
+          <article>
+            <h3>Review your delivery</h3>
+            <p>Replay your answer to check volume and pauses. Switch on silent replay to review your posture and gestures.</p>
+          </article>
+          <article>
+            <h3>Retry one moment</h3>
+            <p>Open a replay marker and record a short revision before you try the whole answer again.</p>
+          </article>
+        </div>
+      </section>
+    </div>
+        <div class="page-view" data-page="sample" hidden>
+      <a class="page-back" href="./">← Overview</a>
+      <section class="listen" aria-label="Listen to an example interview">
+        <h2 class="sample-heading">Hear the difference</h2>
+        <p class="sample-question">“Tell me about a project you worked on.”</p>
+
+        <div class="take-switch" role="group" aria-label="Sample answer">
+          <button type="button" data-take="0" aria-pressed="true">Take One</button>
+          <button type="button" data-take="1" aria-pressed="false">Take Two</button>
+        </div>
+
+        <div class="wave-stage">
+          <div id="wave" aria-hidden="true"></div>
+          <button type="button" id="hero-play" aria-label="Play sample">
+            <span aria-hidden="true">▶</span>
+          </button>
+        </div>
+
+        <audio id="hero-audio" src="take-1.mp3" preload="metadata"></audio>
+        <progress id="sample-progress" value="0" max="1" aria-label="Sample playback progress"></progress>
+        <p id="hero-caption" class="caption" aria-live="polite">“We built a website for a college hackathon. It helped patients prepare for hospital visits.”</p>
+        <button type="button" id="hear-change" class="text-button">▶ Hear what improved</button>
+        <p id="audio-status" class="note" role="status"></p>
+      </section>
+    </div>
+
+    <div class="page-view" data-page="practice" hidden>
+      <a class="page-back" href="./">← Overview</a>
+      <section class="studio" id="studio" aria-labelledby="studio-title">
+        <div class="studio-top">
+          <h2 id="studio-title" tabindex="-1">Practice room</h2>
+          <button class="secondary" id="reset" hidden>Start over</button>
+        </div>
+
+        <div class="steps" aria-label="Practice steps">
+          <span id="step-1">01 Record</span>
+          <span id="step-2">02 Review</span>
+          <span id="step-3">03 Compare</span>
+        </div>
+
+        <p id="status" role="status"></p>
+
+        <section id="record-panel">
+          <div class="prompt-studio">
+            <h3>Choose your practice question</h3>
+
+            <div class="prompt-fields">
+              <div>
+                <label for="question-pack">Question pack</label>
+                <select id="question-pack">
+                  <option value="project">Project Demo</option>
+                  <option value="hr">HR</option>
+                  <option value="technical">Technical Basics</option>
+                </select>
+              </div>
+              <div>
+                <label for="question">Interview question</label>
+                <select id="question">
+                  <option>Tell me about a project you worked on.</option>
+                  <option>Tell me about yourself.</option>
+                  <option>Describe a challenge you faced and how you handled it.</option>
+                </select>
+              </div>
+            </div>
+
+            <p class="prompt-preview" id="prompt-preview"></p>
+
+            <div class="actions question-actions">
+              <button class="primary" id="random-question" type="button">Ask me a random question</button>
+              <a href="?page=questions">Browse all questions</a>
+            </div>
+
+            <details class="coaching">
+              <summary>Write your own question</summary>
+              <form id="custom-question-form">
+                <label for="custom-question">Your interview question</label>
+                <input id="custom-question" type="text" maxlength="300" required
+                  placeholder="Tell me about a time you solved a problem.">
+                <button class="secondary" id="use-custom-question" type="submit">Use my question</button>
+              </form>
+            </details>
+
+            <p class="note" id="question-announcement" role="status"></p>
+          </div>
+
+          <div class="camera" id="camera" hidden>
+            <video id="preview" autoplay muted playsinline aria-label="Camera preview"></video>
+            <div id="frame-outline" class="frame-outline" aria-hidden="true" hidden></div>
+            <span id="timer" hidden>0:00</span>
+          </div>
+
+          <label class="choice">
+            <input type="checkbox" id="framing"> Show camera framing guide
+          </label>
+          <label class="choice">
+            <input type="checkbox" id="track-motion"> Find movement moments in my recording
+          </label>
+
+          <div class="coach-panel">
+            <label>
+              <input type="checkbox" id="coach-transcribe"> Transcribe my answer on this device
+            </label>
+            <button type="button" id="coach-setup" class="secondary">Set up English transcription</button>
+            <button type="button" id="grammar-setup" class="secondary">Set up contextual grammar</button>
+            <p id="grammar-status" class="note" role="status">Uses your browser’s on-device model when available.</p>
+            <p class="note" id="coach-setup-status" role="status">You can also type your answer after recording.</p>
+          </div>
+
+          <div class="actions">
+            <button class="primary" id="record">Record first take</button>
+            <button class="secondary" id="stop" hidden>Stop recording</button>
+          </div>
+
+          <p class="note">Camera and microphone are used when you choose to record. Closing or refreshing this page clears your takes.</p>
+        </section>
+                <section id="review-panel" hidden>
+          <div class="review-grid review-full">
+            <div>
+              <h3>Watch your first answer</h3>
+              <video id="review-video" controls playsinline></video>
+              <button class="secondary" id="mute" aria-pressed="false">Silent replay</button>
+
+              <details class="coaching">
+                <summary>Add a replay note</summary>
+                <form id="marker-form">
+                  <label for="marker-note">Note for this moment</label>
+                  <div class="marker-actions">
+                    <input id="marker-note" maxlength="100" required placeholder="I skipped my role here">
+                    <button class="secondary">Add marker</button>
+                  </div>
+                </form>
+              </details>
+
+              <div id="review-coach-slot">
+                <section class="coach-panel" id="first-coach"></section>
+              </div>
+
+              <details class="coaching">
+                <summary>Speaking scores and replay markers</summary>
+                <section id="review-speech"></section>
+                <ul class="markers" id="speech-markers" aria-label="Speaking feedback timestamps"></ul>
+                <p id="movement-note" class="note" hidden></p>
+                <ul class="markers" id="movement-markers" aria-label="Movement moments" hidden></ul>
+                <ul class="markers" id="review-markers" aria-label="First take markers"></ul>
+              </details>
+            </div>
+
+            <div class="simple-goal">
+              <h3>Choose one thing to improve</h3>
+              <p class="note">Focus on your choice when you answer again.</p>
+
+              <fieldset>
+                <legend class="sr">Improvement goal</legend>
+                <label class="choice">
+                  <input type="radio" name="goal" value="Explain what I personally contributed" checked>
+                  Say what I did
+                </label>
+                <label class="choice">
+                  <input type="radio" name="goal" value="Slow down and pause between points">
+                  Speak a little slower
+                </label>
+                <label class="choice">
+                  <input type="radio" name="goal" value="Stay comfortably in frame">
+                  Stay in the camera frame
+                </label>
+                <label class="choice" id="wording-goal-choice" hidden>
+                  <input type="radio" id="wording-goal" name="goal">
+                  <span id="wording-goal-label"></span>
+                </label>
+              </fieldset>
+
+              <button class="primary" id="retry">Record my second answer</button>
+
+              <details class="coaching">
+                <summary>More help with my answer</summary>
+                <fieldset id="structure">
+                  <legend>Answer structure</legend>
+                  <label class="choice"><input type="checkbox"> I explained the situation or problem.</label>
+                  <label class="choice"><input type="checkbox"> I said what I personally did.</label>
+                  <label class="choice"><input type="checkbox"> I described the outcome or what I learned.</label>
+                </fieldset>
+
+                <label for="proof-prompt">Need a detail to add?</label>
+                <select id="proof-prompt">
+                  <option>What decision did you make yourself?</option>
+                  <option>What did you learn or change?</option>
+                  <option>What result can you point to?</option>
+                </select>
+
+                <label for="proof-detail">One detail to remember</label>
+                <textarea id="proof-detail" rows="2" maxlength="240"></textarea>
+              </details>
+            </div>
+          </div>
+        </section>
+
+        <section id="compare-panel" hidden>
+          <p class="goal" id="goal-summary"></p>
+          <p id="proof-summary" hidden></p>
+
+          <details class="coach-panel" id="sample-coach" hidden>
+            <summary>Try the grammar and vocabulary coach</summary>
+            <div id="sample-coach-body"></div>
+          </details>
+
+          <section class="change-card" aria-labelledby="change-title">
+            <h3 id="change-title">What changed?</h3>
+            <p id="change-summary"></p>
+            <ul id="change-replays" class="markers"></ul>
+            <button type="button" class="secondary" id="download-notes" hidden>Download my practice notes</button>
+          </section>
+
+          <div class="review-grid">
+            <article>
+              <h3>First take</h3>
+              <video id="first-video" controls playsinline hidden></video>
+              <div class="sample-take" id="first-sample" hidden>
+                <audio src="take-1.mp3" controls aria-label="First sample answer"></audio>
+                <p>“We built a website for a college hackathon. It helped patients prepare for hospital visits.”</p>
+              </div>
+
+              <p class="note" id="first-duration"></p>
+              <section id="first-speech" hidden></section>
+              <p class="note" id="first-movement" hidden></p>
+              <label class="confidence" id="first-confidence" hidden>
+                How confident did you feel?
+                <select aria-label="How confident did you feel on the first take?">
+                  <option value="">Choose if you like</option>
+                  <option>Still warming up</option>
+                  <option>Somewhat comfortable</option>
+                  <option>Comfortable</option>
+                </select>
+              </label>
+              <ul class="markers" id="first-markers" aria-label="First take markers"></ul>
+            </article>
+
+            <article>
+              <h3>Second take</h3>
+              <video id="second-video" controls playsinline hidden></video>
+              <div class="sample-take" id="second-sample" hidden>
+                <audio src="take-2.mp3" controls aria-label="Second sample answer"></audio>
+                <p>“My team built a website to help patients prepare for hospital visits. I designed the pre-visit page and wrote a checklist patients could follow before leaving home.”</p>
+              </div>
+
+              <p class="note" id="second-duration"></p>
+              <section id="second-speech" hidden></section>
+              <p class="note" id="second-movement" hidden></p>
+              <label class="confidence" id="second-confidence" hidden>
+                How confident did you feel?
+                <select aria-label="How confident did you feel on the second take?">
+                  <option value="">Choose if you like</option>
+                  <option>Still warming up</option>
+                  <option>Somewhat comfortable</option>
+                  <option>Comfortable</option>
+                </select>
+              </label>
+              <ul class="markers" id="second-markers" aria-label="Second take markers"></ul>
+            </article>
+          </div>
+
+          <details class="coaching" id="compare-wording" hidden>
+            <summary>Answer feedback for both takes</summary>
+            <h3>First take</h3>
+            <div id="compare-coach-slot"></div>
+            <h3>Second take</h3>
+            <section class="coach-panel" id="second-coach" hidden></section>
+          </details>
+
+          <p class="note" id="comparison-note"></p>
+
+          <details class="coaching" id="peer-coach">
+            <summary>What Did You Hear?</summary>
+            <p>On this device, play the second take for a teammate. Ask them to write what they heard before comparing notes.</p>
+            <label for="peer-detail">What did the speaker personally contribute?</label>
+            <textarea id="peer-detail" rows="2" maxlength="240"></textarea>
+            <button class="secondary" type="button" id="reveal-peer">Compare with speaker’s detail</button>
+            <p id="peer-result" role="status"></p>
+          </details>
+
+          <section class="followup" id="followup-panel">
+            <h3>Keep practising</h3>
+            <p id="followup-question"></p>
+            <button class="secondary" id="followup">Practise follow-up question</button>
+            <p class="note" id="followup-note">Starting the follow-up clears your current takes and notes.</p>
+          </section>
+        </section>
+      </section>
+    </div>
+        <div class="page-view" data-page="questions" hidden>
+      <a class="page-back" href="./">← Overview</a>
+
+      <section class="home-section" id="question-bank" aria-labelledby="bank-title">
+        <h2 id="bank-title">Interview question bank</h2>
+        <p class="note">Browse these questions before an interview or choose one to practise in the studio.</p>
+        <p class="note" id="bank-lock" hidden>Finish this pair of takes or choose Start over to practise a different question.</p>
+
+        <div class="bank-toolbar">
+          <label for="bank-filter">Show questions for</label>
+          <select id="bank-filter">
+            <option value="all">All categories</option>
+            <option value="hr">HR</option>
+            <option value="project">Project Demo</option>
+            <option value="technical">Technical Basics</option>
+          </select>
+        </div>
+
+        <div id="bank-packs" class="skills-grid"></div>
+      </section>
+    </div>
+
+    <div class="page-view" data-page="faq" hidden>
+      <a class="page-back" href="./">← Overview</a>
+
+      <section class="home-section faq" id="faq" aria-labelledby="faq-title">
+        <div class="faq-intro">
+          <h2 id="faq-title">Frequently asked questions</h2>
+          <p>Find out how practice sessions, recordings, and scores work.</p>
+          <a class="back-to-practice" href="?page=practice">Back to the practice room ↑</a>
+        </div>
+
+        <div class="faq-questions">
+          <details>
+            <summary>Can I try TakeTwo without using my camera?</summary>
+            <p>Yes. Play the two sample answers at the top of the page, or open the sample comparison to try a replay marker.</p>
+          </details>
+          <details>
+            <summary>Where do my recordings go?</summary>
+            <p>Your practice clips stay in this browser tab. Refreshing or closing the tab clears them.</p>
+          </details>
+          <details>
+            <summary>What do the speaking scores measure?</summary>
+            <p>They estimate volume consistency, audio clarity, and speaking flow based on the sound picked up by your microphone. Replay your video to check pronunciation and wording.</p>
+          </details>
+          <details>
+            <summary>How do I compare two takes?</summary>
+            <p>Record an answer, review the replay, and pick one thing to improve. Record the same question again to see both takes and their scores side by side.</p>
+          </details>
+          <details>
+            <summary>How can I preview my camera before recording?</summary>
+            <p>Choose Camera Check and turn on your camera. Use the framing guide to adjust your position. Closing the preview turns the camera off.</p>
+          </details>
+          <details>
+            <summary>Can I retry just one part of my answer?</summary>
+            <p>Choose Retry this moment beside a replay marker to hear that part again and record a short audio retry.</p>
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <section class="page-view home-section" data-page="fonts" hidden>
+      <a class="page-back" href="./">← Overview</a>
+      <h2>TakeTwo font designs</h2>
+      <p class="note">Previews use fonts available on your device, so some may display in a fallback font.</p>
+
+      <div class="font-grid">
+        <article>
+          <h3>Aptos</h3>
+          <p class="note">Clean and modern</p>
+          <p class="font-example" style="font-family:Aptos, Calibri, sans-serif">A better answer starts here.</p>
+          <p style="font-family:Aptos, Calibri, sans-serif">Record an answer and see what changes on your second take.</p>
+        </article>
+        <article>
+          <h3>Cambria</h3>
+          <p class="note">Formal and editorial</p>
+          <p class="font-example" style="font-family:Cambria, Georgia, serif">A better answer starts here.</p>
+          <p style="font-family:Cambria, Georgia, serif">Record an answer and see what changes on your second take.</p>
+        </article>
+        <article>
+          <h3>Century Gothic</h3>
+          <p class="note">Rounded and geometric</p>
+          <p class="font-example" style="font-family:Century Gothic, Futura, sans-serif">A better answer starts here.</p>
+          <p style="font-family:Century Gothic, Futura, sans-serif">Record an answer and see what changes on your second take.</p>
+        </article>
+        <article>
+          <h3>Franklin Gothic</h3>
+          <p class="note">Bold and direct</p>
+          <p class="font-example" style="font-family:Franklin Gothic Medium, Arial, sans-serif">A better answer starts here.</p>
+          <p style="font-family:Franklin Gothic Medium, Arial, sans-serif">Record an answer and see what changes on your second take.</p>
+        </article>
+        <article>
+          <h3>Garamond</h3>
+          <p class="note">Classic and refined</p>
+          <p class="font-example" style="font-family:Garamond, Times New Roman, serif">A better answer starts here.</p>
+          <p style="font-family:Garamond, Times New Roman, serif">Record an answer and see what changes on your second take.</p>
+        </article>
+        <article>
+          <h3>Calibri</h3>
+          <p class="note">Friendly and understated</p>
+          <p class="font-example" style="font-family:Calibri, Arial, sans-serif">A better answer starts here.</p>
+          <p style="font-family:Calibri, Arial, sans-serif">Record an answer and see what changes on your second take.</p>
+        </article>
+      </div>
+    </section>
+
+    <dialog id="camera-check" aria-labelledby="camera-check-title">
+      <div class="studio-top">
+        <h2 id="camera-check-title">Camera Check</h2>
+        <form method="dialog">
+          <button class="secondary" autofocus>Close</button>
+        </form>
+      </div>
+
+      <p class="note">Centre your face and shoulders inside the guide. Check that you have enough light to see your expressions.</p>
+
+      <div class="camera" id="check-feed" hidden>
+        <video id="check-video" autoplay muted playsinline aria-label="Camera Check preview"></video>
+        <div class="frame-outline" aria-hidden="true"></div>
+      </div>
+
+      <p id="check-status" role="status">Preview uses your camera only.</p>
+      <button type="button" id="enable-camera-check" class="primary">Turn on camera</button>
+      <button type="button" id="disable-camera-check" class="secondary" hidden>Turn off camera</button>
+    </dialog>
+
+    <dialog id="moment-dialog" aria-labelledby="moment-title">
+      <div class="studio-top">
+        <h2 id="moment-title">Retry This Moment</h2>
+        <form method="dialog">
+          <button class="secondary" autofocus>Close</button>
+        </form>
+      </div>
+
+      <p id="moment-label"></p>
+      <button class="secondary" type="button" id="moment-original">Play original moment</button>
+      <button class="primary" type="button" id="moment-record">Record a short retry</button>
+      <button class="secondary" type="button" id="moment-stop" hidden>Stop retry</button>
+      <audio id="moment-retry" controls hidden aria-label="Revised answer clip"></audio>
+      <p class="note" id="moment-status" role="status"></p>
+    </dialog>
+  </main>
+
+  <footer class="shell">TakeTwo <span>·</span> Built for first-time interviewees</footer>
+</body>
+</html>
